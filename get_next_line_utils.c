@@ -1,4 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 15:03:59 by ahoumdi           #+#    #+#             */
+/*   Updated: 2026/12/03 13:33:33 by ahoumdi          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 #include "get_next_line.h"
+
 size_t	ft_strlen(const char *s)
 {
 	size_t	l;
@@ -12,42 +24,43 @@ size_t	ft_strlen(const char *s)
 	return (l);
 }
 
-char *get_line(char **buffer)
+char	*get_line(char **buffer)
 {
-    char *line;
-    int i = 0;
-    int found = 0;
-    char *bm;
-    if (*buffer == NULL)
-        return (NULL);
-    while ((*buffer)[i])
-    {
-        if (((*buffer)[i++]) == '\n')
-        {
-            found = 1;
-            break;
-        }
-    }
-    if (!found)
-        return (NULL);
-    line = malloc((i+1) * sizeof (char));
-    if (line == NULL)
-        return (NULL);
-    bm = line ;
-    while (i-- > 0)
-        *(line++) = *((*buffer)++);
-    *line = '\0';
-    return (bm);
+	char	*line;
+	int		i;
+	int		found;
+	char	*bm;
+
+	i = 0;
+	found = 0;
+	if (*buffer == NULL)
+		return (NULL);
+	while ((*buffer)[i])
+	{
+		if (((*buffer)[i++]) == '\n')
+		{
+			found = 1;
+			break ;
+		}
+	}
+	if (!found)
+		return (NULL);
+	line = malloc((i + 1) * sizeof(char));
+	if (line == NULL)
+		return (NULL);
+	bm = line;
+	while (i-- > 0)
+		*(line++) = *((*buffer)++);
+	*line = '\0';
+	return (bm);
 }
 
-char *add_rest(char *rest,char *buffer)
+char	*add_rest(char *rest, char *buffer)
 {
-    if (rest == NULL)
-        return (ft_strjoin("",buffer));
-    return (ft_strjoin(rest,buffer));
-
+	if (rest == NULL)
+		return (ft_strjoin("", buffer));
+	return (ft_strjoin(rest, buffer));
 }
-
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
