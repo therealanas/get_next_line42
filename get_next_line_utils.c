@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:03:59 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/05 14:38:01 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/05 15:33:21 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
@@ -35,7 +35,7 @@ char	*get_line(char **buffer)
 	found = 0;
 	if (*buffer == NULL)
 		return (NULL);
-	found = find_nl(*buffer,&i);
+	found = find_nl(*buffer, &i);
 	if (!found)
 		return (NULL);
 	line = malloc((i + 1) * sizeof(char));
@@ -48,9 +48,9 @@ char	*get_line(char **buffer)
 	return (bm);
 }
 
-int 	find_nl(char *buffer, size_t *i)
+int	find_nl(char *buffer, size_t *i)
 {
-	while (buffer [(*i)] )
+	while (buffer [(*i)])
 	{
 		if (buffer [(*i)++] == '\n')
 			return (1);
