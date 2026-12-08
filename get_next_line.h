@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*   By: ahoumdi <ahoumdi@student.1337.ma>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 14:46:41 by username         #+#    #+#              */
-/*   Updated: 2026/12/05 15:44:51 by ahoumdi          ###   ########.fr       */
+/*   Created: 2026/12/02 14:46:41 by ahoumdi          #+#    #+#              */
+/*   Updated: 2026/12/05 15:50:01 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef GET_NEXT_LINE_H

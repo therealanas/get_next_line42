@@ -6,14 +6,14 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:03:32 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/05 15:32:22 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/08 09:18:12 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
 
 char	*get_next_line(int fd)
 {
-	static t rest	rest;
+	static t_rest	rest;
 	char			*buffer;
 	char			*line;
 	ssize_t			r;
