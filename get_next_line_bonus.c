@@ -6,22 +6,21 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:03:32 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/08 09:28:00 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/28 14:07:21 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line_bonus.h"
 
 char	*get_next_line(int fd)
 {
-	static t_rest	rest[1024];
+	static t_rest	rest[1048576];
 	char			*buffer;
 	char			*line;
 	ssize_t			r;
 
+	line = NULL;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	if (!(rest[fd].head))
-		rest[fd].head = rest[fd].offset;
 	buffer = malloc(((size_t)BUFFER_SIZE + 1) * sizeof(char));
 	if (!buffer)
 		return (clean(&buffer, &line));
