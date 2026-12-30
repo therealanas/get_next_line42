@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:03:32 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/30 15:57:10 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/30 16:21:09 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line_bonus.h"
@@ -21,7 +21,7 @@ char	*get_next_line(int fd)
 	line = NULL;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buffer = malloc(((size_t)BUFFER_SIZE + 1) * sizeof(char));
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (clean(&buffer, &line));
 	r = 1;
