@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 14:46:41 by ahoumdi          #+#    #+#              */
-/*   Updated: 2026/12/30 15:49:45 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/30 16:39:35 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef GET_NEXT_LINE_H
@@ -28,7 +28,7 @@ char	*get_line(char **buffer);
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*get_next_line(int fd);
 int		find_nl(char *buffer, size_t *i);
-char	*clean(char **to_free, char **to_return);
+char	*clean(char *to_free, char *to_return);
 void	handle_eof(char **head, char **line, char **rest);
-int		read_and_update(char **buffer, char **head, char **rest, int fd);
+int		read_and_update(char *buffer, char **head, char **rest, int fd);
 #endif

@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:03:32 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/30 16:21:09 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/30 16:51:53 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line_bonus.h"
@@ -16,37 +16,37 @@ char	*get_next_line(int fd)
 	static t_rest	rest[1048576];
 	char			*buffer;
 	char			*line;
-	ssize_t			r;
+	int				r;
 
 	line = NULL;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
-		return (clean(&buffer, &line));
+		return (clean(buffer, line));
 	r = 1;
 	while (r > 0)
 	{
 		line = get_line(&(rest[fd].offset));
 		if (line != NULL)
-			return (clean (&buffer, &line));
-		r = read_and_update(&buffer, &(rest[fd].head), &(rest[fd].offset), fd);
+			return (clean (buffer, line));
+		r = read_and_update(buffer, &(rest[fd].head), &(rest[fd].offset), fd);
 	}
 	if (r == 0)
 		handle_eof(&(rest[fd].head), &line, &(rest[fd].offset));
-	return (clean(&buffer, &line));
+	return (clean(buffer, line));
 }
 
-int	read_and_update(char **buffer, char **head, char **rest, int fd)
+int	read_and_update(char *buffer, char **head, char **rest, int fd)
 {
 	int		r;
 	char	*tmp;
 
-	r = read(fd, *buffer, BUFFER_SIZE);
+	r = read(fd, buffer, BUFFER_SIZE);
 	if (r <= 0)
 		return (r);
-	(*buffer)[r] = '\0';
-	tmp = add_rest(*rest, *buffer);
+	buffer[r] = '\0';
+	tmp = add_rest(*rest, buffer);
 	free (*head);
 	*head = tmp;
 	*rest = tmp;
@@ -62,8 +62,8 @@ void	handle_eof(char **head, char **line, char **rest)
 	*rest = NULL;
 }
 
-char	*clean(char **to_free, char **to_return)
+char	*clean(char *to_free, char *to_return)
 {
-	free (*to_free);
-	return (*to_return);
+	free (to_free);
+	return (to_return);
 }
