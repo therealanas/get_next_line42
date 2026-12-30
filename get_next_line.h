@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 14:46:41 by ahoumdi          #+#    #+#              */
-/*   Updated: 2026/12/05 15:50:01 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/30 15:49:45 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef GET_NEXT_LINE_H
@@ -14,7 +14,6 @@
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
-# include <fcntl.h>
 # include <unistd.h>
 # include <stdlib.h>
 

@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:03:32 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/28 14:07:21 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/30 15:57:10 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line_bonus.h"
@@ -56,13 +56,7 @@ int	read_and_update(char **buffer, char **head, char **rest, int fd)
 void	handle_eof(char **head, char **line, char **rest)
 {
 	if (*rest && **rest)
-	{
 		*line = ft_strjoin("",*rest);
-		if (!*line)
-			*line = NULL;
-	}
-	else
-		*line = NULL;
 	free(*head);
 	*head = NULL;
 	*rest = NULL;
